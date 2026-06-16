@@ -1,0 +1,9 @@
+node_modules
+.next
+.git
+dist
+release
+electron
+build/local-ai
+*.log
+.env*

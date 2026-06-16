@@ -1,9 +1,26 @@
 services:
   open-generative-ai:
-    build: .
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        # Override to deploy a fork: set REPO_URL in Portainer's stack environment
+        REPO_URL: ${REPO_URL:-https://github.com/willdtf/Open-Generative-AI.git}
+    image: open-generative-ai:latest
     container_name: open-generative-ai
     ports:
-      - "3001:3000"
+      - "${PORT:-3001}:3000"
     environment:
       - NODE_ENV=production
     restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:3000/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 120s
+    deploy:
+      resources:
+        limits:
+          memory: 1G
+          cpus: "1.0"
